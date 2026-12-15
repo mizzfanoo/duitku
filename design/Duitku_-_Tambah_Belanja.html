@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Duitku — Tambah Belanja</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#1000a9",
+            "surface-dim": "#051424",
+            "on-surface": "#d4e4fa",
+            "on-secondary-fixed-variant": "#653e00",
+            "surface-container-highest": "#273647",
+            "on-tertiary-container": "#1d17b2",
+            "tertiary": "#c0c1ff",
+            "on-primary": "#003824",
+            "secondary-fixed": "#ffddb8",
+            "primary-container": "#10b981",
+            "on-error": "#690005",
+            "tertiary-container": "#9699ff",
+            "inverse-primary": "#006c49",
+            "outline-variant": "#3c4a42",
+            "surface-container-high": "#1c2b3c",
+            "surface-container-lowest": "#010f1f",
+            "inverse-on-surface": "#233143",
+            "surface-container": "#122131",
+            "on-primary-fixed": "#002113",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-bright": "#2c3a4c",
+            "surface-container-low": "#0d1c2d",
+            "background": "#051424",
+            "surface-tint": "#4edea3",
+            "inverse-surface": "#d4e4fa",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "primary": "#4edea3",
+            "surface-variant": "#273647",
+            "primary-fixed-dim": "#4edea3",
+            "on-background": "#d4e4fa",
+            "on-secondary-fixed": "#2a1700",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-container": "#00422b",
+            "on-tertiary-fixed": "#07006c",
+            "on-secondary-container": "#5b3800",
+            "secondary-container": "#ee9800",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#e1e0ff",
+            "secondary": "#ffb95f",
+            "on-primary-fixed-variant": "#005236",
+            "outline": "#86948a",
+            "surface": "#051424",
+            "error": "#ffb4ab",
+            "on-secondary": "#472a00",
+            "tertiary-fixed-dim": "#c0c1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<header class="sticky top-0 z-40 w-full bg-surface dark:bg-surface shadow-sm">
+<div class="max-w-[1200px] mx-auto flex justify-between items-center w-full px-space-md h-16">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Dompet Duitku" class="p-2 rounded-xl text-primary dark:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">Duitku</span>
+</div>
+<nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-sm">
+<a class="px-space-md py-space-sm rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150 flex items-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-[20px]">today</span>
+<span>Hari Ini</span>
+</a>
+<a aria-current="page" class="px-space-md py-space-sm rounded-xl text-label-lg font-label-lg bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container active:scale-95 transition-all duration-150 flex items-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Tambah Belanja</span>
+</a>
+<a class="px-space-md py-space-sm rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150 flex items-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Tahun Ini</span>
+</a>
+</nav>
+<button aria-label="Notifikasi" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-space-md md:px-space-lg lg:px-space-xl pt-space-md pb-28 md:pb-space-xl">
+<div class="max-w-xl mx-auto flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface">Tambah Belanja</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rekod perbelanjaan dengan pantas</p>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">MYR</span>
+</div>
+<form class="flex flex-col gap-space-md" id="expense-form" onsubmit="return false;">
+<section class="bg-surface-container border border-outline-variant rounded-xl p-space-md md:p-space-lg flex flex-col gap-space-md">
+<label class="font-label-md text-label-md text-on-surface-variant" for="amount-input">Jumlah Perbelanjaan</label>
+<div class="flex items-baseline gap-space-sm border-b border-outline-variant pb-space-sm focus-within:border-primary transition-colors">
+<span class="font-headline-md text-headline-md text-primary">RM</span>
+<input aria-label="Jumlah dalam Ringgit Malaysia" class="w-full bg-transparent border-0 p-0 font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tabular-nums focus:ring-0 placeholder:text-on-surface-variant/40" id="amount-input" inputmode="decimal" placeholder="0.00" type="text" value="45.00"/>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-primary-container/15 text-primary border border-primary-container/40 flex items-center gap-space-xs active:scale-95 transition-all duration-150" data-selected="true" id="btn-hari-ini" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Hari Ini</span>
+</button>
+<label class="min-h-[44px] px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-space-xs cursor-pointer active:scale-95 transition-all duration-150" for="custom-date" id="btn-pilih-tarikh">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span id="date-label">Pilih Tarikh</span>
+<input class="sr-only" id="custom-date" type="date"/>
+</label>
+</div>
+</section>
+<section class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Kategori Keutamaan</span>
+<div aria-label="Kategori Keutamaan" class="grid grid-cols-2 gap-space-sm" role="radiogroup">
+<button aria-checked="true" class="min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-primary-container/15 text-primary border border-primary-container/40 flex items-center justify-center gap-space-xs active:scale-95 transition-all duration-150" id="toggle-penting" role="radio" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Penting</span>
+</button>
+<button aria-checked="false" class="min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-center gap-space-xs active:scale-95 transition-all duration-150" id="toggle-tak-penting" role="radio" type="button">
+<span class="material-symbols-outlined text-[18px]">local_cafe</span>
+<span>Tak Penting</span>
+</button>
+</div>
+</section>
+<section class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="note-input">Nota</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none">edit_note</span>
+<input class="w-full min-h-[44px] bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-space-md py-space-sm font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0 transition-colors" id="note-input" placeholder="Nota ringkas..." type="text"/>
+</div>
+</section>
+<section class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Resit &amp; Rekod</span>
+<button class="min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high flex items-center gap-space-xs active:scale-95 transition-all duration-150" id="btn-receipt" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">photo_camera</span>
+<span>Ambil Gambar Resit</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-space-md p-space-sm rounded-lg bg-surface-container-low border border-outline-variant" id="receipt-preview">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-14 h-14 rounded-lg object-cover border border-outline-variant shrink-0" data-alt="A close-up top-down photograph of a crisp paper retail receipt resting on a dark slate desk surface, illuminated by soft, cool ambient lighting that complements a minimalist dark-mode financial application aesthetic with deep navy tones and subtle emerald highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeq3Fq6f0SbvP3MGHD0KQ-X4BZWBdfbrcOGeeCRHzc7lQUnuSqPOIcuw8shyKD6DufSAjCtNBQmA4g_L9BDfNv_mrI_EzYRvYkPN9Dzwn3XskWi6cx7SxrRzRckWHg_JOwzFTstvGLV8K_oeCkFa_5SXIal5jAjSdAADryWgIi_OfpxAVksx3-n4kHrAFyy1rG3OkLvRqL1F4yVupYe8VrMj-t_NfjbUqZgzM66zQ"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Resit_Kedai_01.jpg</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dilampirkan untuk rekod peribadi</p>
+</div>
+</div>
+<button aria-label="Buang resit" class="p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container-high active:scale-95 transition-all duration-150 shrink-0" id="btn-remove-receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</section>
+<div class="pt-space-xs">
+<button class="w-full min-h-[52px] px-space-lg py-space-md rounded-xl font-label-lg text-label-lg bg-primary-container text-on-primary-container hover:brightness-110 flex items-center justify-center gap-space-sm active:scale-95 transition-all duration-150" id="btn-save" type="button">
+<span class="material-symbols-outlined text-[20px]" id="save-icon">check</span>
+<span id="save-text">Simpan Belanja</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<nav aria-label="Navigasi Bawah" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs bg-surface-container dark:bg-surface-container shadow-[0_-4px_20px_rgba(0,0,0,0.35)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">today</span>
+<span class="text-label-sm font-label-sm mt-0.5">Hari Ini</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tambah Belanja</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tahun Ini</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const btnHariIni = document.getElementById('btn-hari-ini');
+      const btnPilihTarikh = document.getElementById('btn-pilih-tarikh');
+      const customDateInput = document.getElementById('custom-date');
+      const dateLabel = document.getElementById('date-label');
+
+      function selectHariIni() {
+        btnHariIni.className = 'min-h-[44px] px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-primary-container/15 text-primary border border-primary-container/40 flex items-center gap-space-xs active:scale-95 transition-all duration-150';
+        btnPilihTarikh.className = 'min-h-[44px] px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-space-xs cursor-pointer active:scale-95 transition-all duration-150';
+        dateLabel.textContent = 'Pilih Tarikh';
+      }
+
+      btnHariIni.addEventListener('click', selectHariIni);
+
+      customDateInput.addEventListener('change', function () {
+        if (this.value) {
+          btnHariIni.className = 'min-h-[44px] px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-space-xs active:scale-95 transition-all duration-150';
+          btnPilihTarikh.className = 'min-h-[44px] px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-primary-container/15 text-primary border border-primary-container/40 flex items-center gap-space-xs cursor-pointer active:scale-95 transition-all duration-150';
+          dateLabel.textContent = this.value;
+        }
+      });
+
+      const togglePenting = document.getElementById('toggle-penting');
+      const toggleTakPenting = document.getElementById('toggle-tak-penting');
+
+      togglePenting.addEventListener('click', function () {
+        togglePenting.setAttribute('aria-checked', 'true');
+        toggleTakPenting.setAttribute('aria-checked', 'false');
+        togglePenting.className = 'min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-primary-container/15 text-primary border border-primary-container/40 flex items-center justify-center gap-space-xs active:scale-95 transition-all duration-150';
+        toggleTakPenting.className = 'min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-center gap-space-xs active:scale-95 transition-all duration-150';
+      });
+
+      toggleTakPenting.addEventListener('click', function () {
+        toggleTakPenting.setAttribute('aria-checked', 'true');
+        togglePenting.setAttribute('aria-checked', 'false');
+        toggleTakPenting.className = 'min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-secondary-container/15 text-secondary border border-secondary-container/40 flex items-center justify-center gap-space-xs active:scale-95 transition-all duration-150';
+        togglePenting.className = 'min-h-[44px] px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-center gap-space-xs active:scale-95 transition-all duration-150';
+      });
+
+      const receiptPreview = document.getElementById('receipt-preview');
+      const btnRemoveReceipt = document.getElementById('btn-remove-receipt');
+      const btnReceipt = document.getElementById('btn-receipt');
+
+      btnRemoveReceipt.addEventListener('click', function () {
+        receiptPreview.classList.add('hidden');
+      });
+
+      btnReceipt.addEventListener('click', function () {
+        receiptPreview.classList.remove('hidden');
+      });
+
+      const btnSave = document.getElementById('btn-save');
+      const saveText = document.getElementById('save-text');
+      const saveIcon = document.getElementById('save-icon');
+
+      btnSave.addEventListener('click', function () {
+        saveText.textContent = 'Tersimpan';
+        saveIcon.textContent = 'check_circle';
+        btnSave.classList.add('bg-primary', 'text-on-primary');
+        btnSave.classList.remove('bg-primary-container', 'text-on-primary-container');
+
+        setTimeout(function () {
+          saveText.textContent = 'Simpan Belanja';
+          saveIcon.textContent = 'check';
+          btnSave.classList.remove('bg-primary', 'text-on-primary');
+          btnSave.classList.add('bg-primary-container', 'text-on-primary-container');
+        }, 2000);
+      });
+    })();
+  </script>
+</body></html>

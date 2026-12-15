@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Duitku - Tahun Ini</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#1000a9",
+            "surface-dim": "#051424",
+            "on-surface": "#d4e4fa",
+            "on-secondary-fixed-variant": "#653e00",
+            "surface-container-highest": "#273647",
+            "on-tertiary-container": "#1d17b2",
+            "tertiary": "#c0c1ff",
+            "on-primary": "#003824",
+            "secondary-fixed": "#ffddb8",
+            "primary-container": "#10b981",
+            "on-error": "#690005",
+            "tertiary-container": "#9699ff",
+            "inverse-primary": "#006c49",
+            "outline-variant": "#3c4a42",
+            "surface-container-high": "#1c2b3c",
+            "surface-container-lowest": "#010f1f",
+            "inverse-on-surface": "#233143",
+            "surface-container": "#122131",
+            "on-primary-fixed": "#002113",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-bright": "#2c3a4c",
+            "surface-container-low": "#0d1c2d",
+            "background": "#051424",
+            "surface-tint": "#4edea3",
+            "inverse-surface": "#d4e4fa",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "primary": "#4edea3",
+            "surface-variant": "#273647",
+            "primary-fixed-dim": "#4edea3",
+            "on-background": "#d4e4fa",
+            "on-secondary-fixed": "#2a1700",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-container": "#00422b",
+            "on-tertiary-fixed": "#07006c",
+            "on-secondary-container": "#5b3800",
+            "secondary-container": "#ee9800",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#e1e0ff",
+            "secondary": "#ffb95f",
+            "on-primary-fixed-variant": "#005236",
+            "outline": "#86948a",
+            "surface": "#051424",
+            "error": "#ffb4ab",
+            "on-secondary": "#472a00",
+            "tertiary-fixed-dim": "#c0c1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen pb-24 antialiased selection:bg-primary-container selection:text-on-primary-container">
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface flex justify-between items-center w-full px-space-md h-16">
+<div class="flex items-center gap-3">
+<button aria-label="Dompet Duitku" class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary dark:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" data-icon="account_balance_wallet" type="button">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">Duitku</span>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<a class="px-4 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#hari-ini">Hari Ini</a>
+<a class="px-4 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#tambah-belanja">Tambah Belanja</a>
+<a class="px-4 py-2 rounded-xl font-label-lg text-label-lg bg-primary-container text-on-primary-container active:scale-95 transition-all duration-150" href="#tahun-ini">Tahun Ini</a>
+</div>
+<button aria-label="Notifikasi" class="relative w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" data-icon="notifications" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+</header>
+<main class="max-w-5xl mx-auto px-space-md md:px-space-lg pt-space-sm space-y-space-md">
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Ringkasan Kewangan 2025</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Tahun Ini</h1>
+</div>
+<div class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high active:scale-95 transition-all duration-150" data-icon="today" href="#hari-ini">
+<span class="material-symbols-outlined text-primary text-[18px]">today</span>
+<span>Hari Ini</span>
+</a>
+<a class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md hover:opacity-95 active:scale-95 transition-all duration-150" data-icon="add_circle" href="#tambah-belanja">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Tambah Belanja</span>
+</a>
+</div>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-5 bg-surface-container border border-outline-variant rounded-xl p-space-md md:p-space-lg flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Jumlah Perbelanjaan Tahunan</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+            Jan – Okt
+          </span>
+</div>
+<div class="my-4">
+<p class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums">RM 14,820.00</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Purata RM 1,482.00 / bulan merentasi 142 transaksi</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md" data-icon="trending_down">
+<span class="material-symbols-outlined text-[18px]">trending_down</span>
+<span>6.4% lebih rendah berbanding tahun lalu</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-7 bg-surface-container border border-outline-variant rounded-xl p-space-md md:p-space-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Penting vs Tak Penting</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Nisbah disiplin perbelanjaan tahunan</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary tabular-nums">75.8% Penting</span>
+</div>
+<div aria-label="Perbandingan Penting 75.8% dan Tak Penting 24.2%" class="w-full h-4 rounded-full bg-surface-container-low overflow-hidden flex p-0.5 border border-outline-variant mb-5" role="img">
+<div class="h-full bg-primary-container rounded-l-full transition-all duration-500" style="width: 75.84%"></div>
+<div class="h-full bg-secondary-container rounded-r-full transition-all duration-500 ml-0.5" style="width: 24.16%"></div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Penting
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">75.8%</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface tabular-nums">RM 11,240.00</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Keperluan, bil &amp; makan</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary-container/30 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Tak Penting
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">24.2%</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface tabular-nums">RM 3,580.00</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Hiburan &amp; kehendak</p>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Rekod Bulanan</h2>
+<div class="flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl p-1">
+<button class="filter-btn px-3 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all" data-filter="all" type="button">Semua</button>
+<button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-filter="penting" type="button">Penting</button>
+<button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-filter="tak-penting" type="button">Tak Penting</button>
+</div>
+</div>
+<div class="space-y-3" id="monthly-records">
+<article class="record-card bg-surface-container border border-outline-variant rounded-xl p-space-md hover:border-primary/50 transition-colors" data-category="penting">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0" data-icon="calendar_month">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Oktober 2025</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm" data-icon="receipt_long" title="18 resit disimpan">
+<span class="material-symbols-outlined text-[14px] text-primary">receipt_long</span>
+<span>18</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sewa Rumah, Bil Elektrik &amp; Barangan Dapur</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-on-surface tabular-nums">RM 1,640.00</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm">Penting</span>
+</div>
+</div>
+</article>
+<article class="record-card bg-surface-container border border-outline-variant rounded-xl p-space-md hover:border-secondary/50 transition-colors" data-category="tak-penting">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary shrink-0" data-icon="shopping_bag">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">September 2025</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm" data-icon="receipt_long" title="14 resit disimpan">
+<span class="material-symbols-outlined text-[14px] text-secondary">receipt_long</span>
+<span>14</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kopi Harian, Gajet &amp; Langganan Hiburan</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-on-surface tabular-nums">RM 1,520.00</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary-container/30 text-secondary font-label-sm text-label-sm">Tak Penting</span>
+</div>
+</div>
+</article>
+<article class="record-card bg-surface-container border border-outline-variant rounded-xl p-space-md hover:border-primary/50 transition-colors" data-category="penting">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0" data-icon="local_gas_station">
+<span class="material-symbols-outlined">local_gas_station</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Ogos 2025</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm" data-icon="receipt_long" title="21 resit disimpan">
+<span class="material-symbols-outlined text-[14px] text-primary">receipt_long</span>
+<span>21</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Petrol, Servis Kenderaan &amp; Internet</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-on-surface tabular-nums">RM 1,385.00</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm">Penting</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<nav aria-label="Navigasi Utama" class="md:hidden bg-surface-container dark:bg-surface-container fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" data-icon="today" href="#hari-ini">
+<span class="material-symbols-outlined">today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Hari Ini</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" data-icon="add_circle" href="#tambah-belanja">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm text-label-sm mt-0.5">Tambah Belanja</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-150" data-icon="bar_chart" data-weight="fill" href="#tahun-ini">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-0.5">Tahun Ini</span>
+</a>
+</nav>
+<script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const recordCards = document.querySelectorAll('.record-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        btn.classList.remove('text-on-surface-variant');
+
+        recordCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body></html>
