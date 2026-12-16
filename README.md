@@ -1,32 +1,37 @@
 # Duitku — Penjejak Perbelanjaan Harian
 
-**Duitku** ialah aplikasi web ringkas untuk membantu anda merekod dan memantau perbelanjaan harian dalam Ringgit Malaysia (RM). Aplikasi ini memudahkan anda mengasingkan perbelanjaan **Penting** (seperti bil, sewa, dan barangan dapur) daripada perbelanjaan **Tak Penting** (seperti kopi, hiburan, dan kehendak) supaya kewangan harian dan tahunan lebih terkawal.
+## PURPOSE
 
-## Pautan Aplikasi
+**Duitku** ialah aplikasi web ringkas untuk membantu anda merekod dan memantau perbelanjaan harian dalam Ringgit Malaysia (RM). Tujuan utama aplikasi ini adalah untuk memudahkan anda mengasingkan perbelanjaan **Penting** (seperti bil, sewa, dan barangan dapur) daripada perbelanjaan **Tak Penting** (seperti kopi, hiburan, dan kehendak) supaya kewangan harian dan tahunan lebih terkawal, dengan sokongan simpanan tempatan pelayar serta penyegerakan awan Firebase Firestore.
 
-Cuba dan guna terus aplikasi ini di pelayar anda tanpa perlu muat turun atau pemasangan:
+## LINK WEBSITE (URL)
 
-- **Buka Aplikasi Duitku:** https://ais-pre-dpq6zjndhk5gpp3d4ufhml-380215050454.asia-northeast1.run.app
+Cuba dan guna terus aplikasi Duitku di pelayar anda tanpa perlu muat turun atau pemasangan:
+
+- **Website URL:** https://duitmoney.ai.studio/
 
 ---
 
-## Apa Yang Anda Boleh Lakukan
+## HOW TO USE
 
-1. **Pantau Belanja Hari Ini**
+1. **Log Masuk atau Guna Secara Tempatan**
+   - Klik **Log Masuk** menggunakan akaun Google untuk menyegerakkan profil dan rekod perbelanjaan ke Cloud Firestore, atau guna terus secara tempatan pada pelayar peranti anda.
+
+2. **Pantau Belanja Hari Ini**
    - Lihat jumlah perbelanjaan harian dan jumlah kumulatif tahunan pada satu paparan.
    - Semak nisbah peratusan **Penting** berbanding **Tak Penting** secara langsung.
    - Tukar kategori transaksi atau padam rekod yang silap dengan satu klik.
 
-2. **Tambah Belanja Dengan Pantas**
+3. **Tambah Belanja Dengan Pantas**
    - Masukkan jumlah dalam **RM**, pilih tarikh (**Hari Ini** atau tarikh lain), dan tandakan keutamaan (**Penting** atau **Tak Penting**).
    - Tulis nota ringkas dan lampirkan gambar resit terus daripada peranti anda.
 
-3. **Semak Ringkasan Tahun Ini**
+4. **Semak Ringkasan Tahun Ini**
    - Lihat jumlah perbelanjaan tahunan, purata bulanan, dan jumlah keseluruhan transaksi.
    - Tapis rekod bulanan mengikut **Semua**, **Penting**, atau **Tak Penting**, serta klik mana-mana bulan untuk melihat senarai penuh transaksi bulan tersebut.
 
-4. **Data Disimpan Secara Automatik**
-   - Setiap rekod yang ditambah atau dikemas kini disimpan terus dalam storan pelayar peranti anda supaya mudah disemak semula pada bila-bila masa.
+5. **Urus Profil & Data**
+   - Kemas kini nama paparan atau foto profil anda, dan guna menu ringkasan untuk memuatkan data contoh atau mengosongkan semua rekod apabila diperlukan.
 
 ---
 
