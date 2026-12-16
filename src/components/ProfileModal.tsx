@@ -7,6 +7,7 @@ interface ProfileModalProps {
   lang: Language;
   open: boolean;
   profile: UserProfileData;
+  isCloudSynced: boolean;
   onSave: (updated: UserProfileData) => Promise<void> | void;
   onClose: () => void;
 }
@@ -15,6 +16,7 @@ export function ProfileModal({
   lang,
   open,
   profile,
+  isCloudSynced,
   onSave,
   onClose,
 }: ProfileModalProps) {
@@ -110,7 +112,7 @@ export function ProfileModal({
               {t.editProfile}
             </h2>
             <p className="text-xs text-on-surface-variant">
-              {t.savedToBrowser}
+              {isCloudSynced ? t.savedToCloud : t.savedToBrowser}
             </p>
           </div>
           <button

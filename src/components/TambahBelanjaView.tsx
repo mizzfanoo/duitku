@@ -25,15 +25,12 @@ export function TambahBelanjaView({
 }: TambahBelanjaViewProps) {
   const t = getT(lang);
   const todayStr = getLocalDateString();
-  const [amountInput, setAmountInput] = useState('45.00');
+  const [amountInput, setAmountInput] = useState('');
   const [dateMode, setDateMode] = useState<'today' | 'custom'>('today');
   const [customDate, setCustomDate] = useState(todayStr);
   const [priority, setPriority] = useState<ExpensePriority>('penting');
   const [note, setNote] = useState('');
-  const [receipt, setReceipt] = useState<ExpenseReceipt | null>({
-    name: 'Resit_Kedai_01.jpg',
-    dataUrl: SAMPLE_RECEIPT_IMAGE,
-  });
+  const [receipt, setReceipt] = useState<ExpenseReceipt | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [savedFeedback, setSavedFeedback] = useState(false);
   const [saving, setSaving] = useState(false);

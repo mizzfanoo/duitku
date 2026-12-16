@@ -2,7 +2,8 @@ import { ExpenseItem, ExpensePriority, Language, MonthlySummary, UserProfileData
 import { MONTHS_BY_LANG, MONTHS_SHORT_BY_LANG } from '../i18n/translations';
 
 export const SAMPLE_RECEIPT_IMAGE = '/src/assets/images/sample_receipt_1797318448502.jpg';
-const STORAGE_KEY = 'duitku_expenses_v1';
+const STORAGE_KEY = 'duitku_expenses_v3';
+const LEGACY_STORAGE_KEYS = ['duitku_expenses_v1', 'duitku_expenses_v2'];
 const PROFILE_STORAGE_KEY = 'duitku_profile_v1';
 
 export function loadLocalProfile(): UserProfileData {
@@ -115,7 +116,7 @@ export function inferExpenseIcon(note: string, priority: ExpensePriority): strin
   return priority === 'penting' ? 'verified' : 'local_cafe';
 }
 
-function makeSeedExpenses(): ExpenseItem[] {
+export function makeSeedExpenses(): ExpenseItem[] {
   const now = new Date();
   const currentYear = now.getFullYear();
   const currentMonth = now.getMonth(); // 0..11
@@ -345,9 +346,11 @@ export function loadExpenses(): ExpenseItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const seeded = makeSeedExpenses();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-      return seeded;
+      for (const oldKey of LEGACY_STORAGE_KEYS) {
+        localStorage.removeItem(oldKey);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+      return [];
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
@@ -356,7 +359,7 @@ export function loadExpenses(): ExpenseItem[] {
   } catch {
     // ignore storage errors
   }
-  return makeSeedExpenses();
+  return [];
 }
 
 export function saveExpenses(expenses: ExpenseItem[]): void {
@@ -365,6 +368,11 @@ export function saveExpenses(expenses: ExpenseItem[]): void {
   } catch {
     // ignore quota errors
   }
+}
+
+export function clearAllExpenses(): ExpenseItem[] {
+  saveExpenses([]);
+  return [];
 }
 
 export function resetToSampleExpenses(): ExpenseItem[] {

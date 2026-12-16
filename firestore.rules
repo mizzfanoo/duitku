@@ -1,0 +1,177 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'mizzfano@gmail.com'
+      );
+    }
+
+    function isValidAvatarUrl(val) {
+      return val == null || (val is string && val.size() <= 200000);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'avatarUrl', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && (!('avatarUrl' in data) || isValidAvatarUrl(data.avatarUrl))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReceipt(receipt) {
+      return receipt == null || (
+        receipt is map
+        && receipt.keys().hasAll(['name', 'dataUrl'])
+        && receipt.keys().hasOnly(['name', 'dataUrl'])
+        && receipt.name is string
+        && receipt.name.size() >= 1
+        && receipt.name.size() <= 120
+        && receipt.dataUrl is string
+        && receipt.dataUrl.size() >= 1
+        && receipt.dataUrl.size() <= 200000
+      );
+    }
+
+    function isValidExpense(data, userId, expenseId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'amount', 'note', 'priority',
+          'date', 'time', 'icon', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'amount', 'note', 'priority',
+          'date', 'time', 'icon', 'receipt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string
+        && data.id == expenseId
+        && isValidId(data.id)
+        && data.userId is string
+        && data.userId == userId
+        && isValidId(data.userId)
+        && (data.amount is int || data.amount is float)
+        && data.amount > 0
+        && data.amount <= 10000000
+        && data.note is string
+        && data.note.size() >= 1
+        && data.note.size() <= 160
+        && data.priority is string
+        && data.priority in ['penting', 'tak-penting']
+        && data.date is string
+        && data.date.size() == 10
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.time is string
+        && data.time.size() >= 1
+        && data.time.size() <= 32
+        && data.icon is string
+        && data.icon.size() >= 1
+        && data.icon.size() <= 64
+        && data.icon.matches('^[a-z0-9_]+$')
+        && (!('receipt' in data) || isValidReceipt(data.receipt))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 3. Admin Marker Collection (Read-only from client SDKs)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // 4. User Profiles & Per-User Expense Subcollection
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'avatarUrl', 'updatedAt']))
+        );
+
+      allow delete: if false;
+
+      match /expenses/{expenseId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && (request.auth.uid == userId || isAdmin());
+
+        allow list: if isSignedIn()
+          && isValidId(userId)
+          && ((request.auth.uid == userId && existing().userId == request.auth.uid) || isAdmin());
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && isValidExpense(incoming(), userId, expenseId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && isValidExpense(incoming(), userId, expenseId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && (
+            isAdmin() ||
+            (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['priority', 'amount', 'note', 'date', 'time', 'icon', 'receipt', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && (request.auth.uid == userId || isAdmin());
+      }
+    }
+  }
+}

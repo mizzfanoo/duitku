@@ -9,6 +9,8 @@ interface HariIniViewProps {
   yearlyTotal: number;
   todayPentingTotal: number;
   todayTakPentingTotal: number;
+  isCloudSynced: boolean;
+  loadingCloud: boolean;
   onNavigate: (view: AppView) => void;
   onTogglePriority: (id: string) => void;
   onDeleteExpense: (id: string) => void;
@@ -22,6 +24,8 @@ export function HariIniView({
   yearlyTotal,
   todayPentingTotal,
   todayTakPentingTotal,
+  isCloudSynced,
+  loadingCloud,
   onNavigate,
   onTogglePriority,
   onDeleteExpense,
@@ -152,10 +156,10 @@ export function HariIniView({
                 </div>
                 <div>
                   <p className="font-display text-base font-semibold text-on-surface">
-                    {t.noTodayExpenses}
+                    {loadingCloud ? t.loading : t.noTodayExpenses}
                   </p>
                   <p className="text-xs text-on-surface-variant mt-1">
-                    {t.emptyLocalHint}
+                    {isCloudSynced ? t.emptyCloudHint : t.emptyLocalHint}
                   </p>
                 </div>
 

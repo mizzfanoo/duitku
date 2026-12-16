@@ -12,8 +12,14 @@ interface HeaderNavProps {
   todayTakPentingPct: number;
   todayCount: number;
   profile: UserProfileData;
+  isSignedIn: boolean;
+  authLoading: boolean;
+  userEmail: string | null;
+  onSignIn: () => void;
+  onSignOut: () => void;
   onOpenProfileModal: () => void;
   onResetSample: () => void;
+  onClearAll: () => void;
 }
 
 export function HeaderNav({
@@ -25,10 +31,17 @@ export function HeaderNav({
   todayTakPentingPct,
   todayCount,
   profile,
+  isSignedIn,
+  authLoading,
+  userEmail,
+  onSignIn,
+  onSignOut,
   onOpenProfileModal,
   onResetSample,
+  onClearAll,
 }: HeaderNavProps) {
   const [notifOpen, setNotifOpen] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
   const t = getT(lang);
 
   const navItems: { id: AppView; label: string; shortLabel?: string; icon: string }[] = [
@@ -147,11 +160,28 @@ export function HeaderNav({
               </span>
             </button>
 
+            {!isSignedIn && (
+              <button
+                type="button"
+                onClick={onSignIn}
+                disabled={authLoading}
+                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-primary-container text-on-primary-container text-xs font-semibold hover:brightness-110 active:scale-95 transition-all whitespace-nowrap shrink-0 disabled:opacity-60 flex items-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-[16px]">login</span>
+                <span className="hidden sm:inline">
+                  {authLoading ? t.connecting : t.signIn}
+                </span>
+              </button>
+            )}
+
             <button
               type="button"
               aria-label={t.notifications}
               aria-expanded={notifOpen}
-              onClick={() => setNotifOpen((prev) => !prev)}
+              onClick={() => {
+                setConfirmClear(false);
+                setNotifOpen((prev) => !prev);
+              }}
               className="relative min-h-[44px] min-w-[44px] rounded-xl bg-surface-container border border-outline-variant/60 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150"
             >
               <span className="material-symbols-outlined text-xl">notifications</span>
@@ -161,7 +191,10 @@ export function HeaderNav({
               <>
                 <div
                   className="fixed inset-0 z-40"
-                  onClick={() => setNotifOpen(false)}
+                  onClick={() => {
+                    setNotifOpen(false);
+                    setConfirmClear(false);
+                  }}
                   aria-hidden="true"
                 />
                 <div className="absolute right-0 top-14 z-50 w-80 bg-surface-container border border-outline-variant rounded-xl shadow-2xl p-4 space-y-3">
@@ -198,21 +231,47 @@ export function HeaderNav({
                           {displayName}
                         </p>
                         <p className="text-[11px] text-on-surface-variant truncate">
-                          {t.localMode}
+                          {isSignedIn ? `${t.cloudSynced}${userEmail ? ` · ${userEmail}` : ''}` : t.localMode}
                         </p>
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setNotifOpen(false);
-                        onOpenProfileModal();
-                      }}
-                      className="text-[11px] font-semibold text-primary hover:underline whitespace-nowrap shrink-0"
-                    >
-                      {t.edit}
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setNotifOpen(false);
+                          onOpenProfileModal();
+                        }}
+                        className="text-[11px] font-semibold text-primary hover:underline whitespace-nowrap"
+                      >
+                        {t.edit}
+                      </button>
+                      {isSignedIn ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNotifOpen(false);
+                            onSignOut();
+                          }}
+                          className="text-[11px] font-semibold text-on-surface-variant hover:text-error whitespace-nowrap"
+                        >
+                          {t.signOut}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNotifOpen(false);
+                            onSignIn();
+                          }}
+                          disabled={authLoading}
+                          className="text-[11px] font-semibold text-primary hover:underline whitespace-nowrap"
+                        >
+                          {t.signIn}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <div className="space-y-2 text-xs">
@@ -235,20 +294,43 @@ export function HeaderNav({
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-outline-variant/60 flex items-center justify-between gap-2">
+                  <div className="pt-2 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onResetSample();
+                          setConfirmClear(false);
+                          setNotifOpen(false);
+                        }}
+                        className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors py-1"
+                      >
+                        {t.loadSampleData}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!confirmClear) {
+                            setConfirmClear(true);
+                            return;
+                          }
+                          onClearAll();
+                          setConfirmClear(false);
+                          setNotifOpen(false);
+                        }}
+                        className={`text-xs font-medium transition-colors py-1 ${
+                          confirmClear
+                            ? 'text-error font-semibold underline'
+                            : 'text-on-surface-variant hover:text-error'
+                        }`}
+                      >
+                        {confirmClear ? t.confirmClearAll : t.clearAllData}
+                      </button>
+                    </div>
                     <button
                       type="button"
                       onClick={() => {
-                        onResetSample();
-                        setNotifOpen(false);
-                      }}
-                      className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors py-1"
-                    >
-                      {t.loadSampleData}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
+                        setConfirmClear(false);
                         setNotifOpen(false);
                         onNavigate('add');
                       }}

@@ -82,6 +82,8 @@ const translations = {
     goodDisciplineAlert: (pct: string) =>
       `Disiplin baik! Hanya ${pct}% perbelanjaan Tak Penting hari ini.`,
     loadSampleData: 'Muat data contoh',
+    clearAllData: 'Kosongkan data',
+    confirmClearAll: 'Sahkan kosongkan?',
     defaultUserName: 'Pengguna Duitku',
 
     // Common Priority Labels
@@ -239,6 +241,8 @@ const translations = {
     goodDisciplineAlert: (pct: string) =>
       `Great discipline! Only ${pct}% Non-Essential spending today.`,
     loadSampleData: 'Load sample data',
+    clearAllData: 'Clear all data',
+    confirmClearAll: 'Confirm clear?',
     defaultUserName: 'Duitku User',
 
     // Common Priority Labels

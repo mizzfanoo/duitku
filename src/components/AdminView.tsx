@@ -7,14 +7,19 @@ import {
   UserProfileData,
 } from '../types/expense';
 import { formatRM, formatReadableDateMs } from '../data/expenseStore';
+import { fetchAllUsersForAdmin } from '../services/firestoreService';
 import { getT } from '../i18n/translations';
 
 interface AdminViewProps {
   lang: Language;
   localProfile: UserProfileData;
   localExpenses: ExpenseItem[];
+  isSignedIn: boolean;
+  userEmail: string | null;
   adminToken: string | null;
+  onSignIn: () => void;
   onSetAdminToken: (token: string | null) => void;
+  onClearAll: () => void;
   onPreviewReceipt: (receipt: ExpenseReceipt, note: string) => void;
 }
 
@@ -22,8 +27,12 @@ export function AdminView({
   lang,
   localProfile,
   localExpenses,
+  isSignedIn,
+  userEmail,
   adminToken,
+  onSignIn,
   onSetAdminToken,
+  onClearAll,
   onPreviewReceipt,
 }: AdminViewProps) {
   const t = getT(lang);
@@ -35,6 +44,10 @@ export function AdminView({
 
   const [selectedUid, setSelectedUid] = useState<string>('local-device');
   const [searchTerm, setSearchTerm] = useState('');
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [cloudUsers, setCloudUsers] = useState<AdminUserRecord[] | null>(null);
+  const [cloudLoading, setCloudLoading] = useState(false);
+  const [cloudError, setCloudError] = useState('');
 
   const checkAdminStatus = useCallback(async () => {
     setStatusLoading(true);
@@ -108,6 +121,37 @@ export function AdminView({
     }
   };
 
+  const loadCloudUsers = useCallback(async () => {
+    if (!adminToken || !isSignedIn) {
+      setCloudUsers(null);
+      setCloudError('');
+      return;
+    }
+    setCloudLoading(true);
+    setCloudError('');
+    try {
+      const records = await fetchAllUsersForAdmin();
+      setCloudUsers(records);
+      if (records.length > 0) {
+        setSelectedUid(records[0].uid);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setCloudUsers(null);
+      setCloudError(
+        msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied')
+          ? t.errAdminPermission
+          : t.errAdminLoadUsers
+      );
+    } finally {
+      setCloudLoading(false);
+    }
+  }, [adminToken, isSignedIn, t.errAdminLoadUsers, t.errAdminPermission]);
+
+  useEffect(() => {
+    void loadCloudUsers();
+  }, [loadCloudUsers]);
+
   const localRecord: AdminUserRecord = useMemo(() => {
     const pentingTotal = localExpenses
       .filter((e) => e.priority === 'penting')
@@ -126,7 +170,10 @@ export function AdminView({
     };
   }, [localExpenses, localProfile, t.thisDeviceSuffix]);
 
-  const displayedUsers = useMemo(() => [localRecord], [localRecord]);
+  const displayedUsers = useMemo(
+    () => (cloudUsers && cloudUsers.length > 0 ? cloudUsers : [localRecord]),
+    [cloudUsers, localRecord]
+  );
 
   const filteredUsers = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -245,7 +292,39 @@ export function AdminView({
             {t.adminDashboard}
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {isSignedIn && (
+            <button
+              type="button"
+              onClick={() => void loadCloudUsers()}
+              disabled={cloudLoading}
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high text-xs font-semibold active:scale-95 transition-all disabled:opacity-60"
+            >
+              <span className="material-symbols-outlined text-[18px]">refresh</span>
+              <span>{cloudLoading ? t.loadingUsers : t.refresh}</span>
+            </button>
+          )}
+          {localExpenses.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                if (!confirmClear) {
+                  setConfirmClear(true);
+                  return;
+                }
+                onClearAll();
+                setConfirmClear(false);
+              }}
+              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-semibold active:scale-95 transition-all ${
+                confirmClear
+                  ? 'bg-error-container border-error text-on-error-container'
+                  : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-error hover:border-error/40'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[18px]">delete_sweep</span>
+              <span>{confirmClear ? t.confirmClearAll : t.clearAllData}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onSetAdminToken(null)}
@@ -257,14 +336,37 @@ export function AdminView({
         </div>
       </section>
 
-      <div className="bg-surface-container border border-outline-variant rounded-xl p-4">
-        <p className="text-xs font-semibold text-on-surface">
-          {t.localDeviceOnlyTitle}
-        </p>
-        <p className="text-xs text-on-surface-variant mt-0.5">
-          {t.localDeviceOnlyDesc}
-        </p>
-      </div>
+      {(!isSignedIn || cloudError) ? (
+        <div className="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold text-on-surface">
+              {cloudError ? t.errAdminLoadUsers : t.localDeviceOnlyTitle}
+            </p>
+            <p className="text-xs text-on-surface-variant mt-0.5">
+              {cloudError || t.errAdminPermission}
+              {userEmail ? ` (${userEmail})` : ''}
+            </p>
+          </div>
+          {!isSignedIn && (
+            <button
+              type="button"
+              onClick={onSignIn}
+              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-primary-container text-on-primary-container text-xs font-semibold hover:brightness-110 active:scale-95 transition-all whitespace-nowrap shrink-0"
+            >
+              {t.adminSignInBtn}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="bg-surface-container border border-outline-variant rounded-xl p-4">
+          <p className="text-xs font-semibold text-primary">
+            {t.cloudSynced}
+          </p>
+          <p className="text-xs text-on-surface-variant mt-0.5">
+            {userEmail || t.combinedAllRecords}
+          </p>
+        </div>
+      )}
 
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
         <div className="bg-surface-container border border-outline-variant rounded-xl p-space-md">
